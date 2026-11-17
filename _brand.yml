@@ -1,15 +1,19 @@
-# Change these to make the site yours. Colors and fonts apply everywhere.
+# Warm paper and deep teal keep the site calm; Fraunces adds an editorial voice.
 color:
   palette:
-    ink: "#1f2933"
-    accent: "#2563eb"
+    ink: "#26332f"
+    accent: "#24594f"
+    paper: "#f5f2e9"
   foreground: ink
+  background: paper
   primary: accent
 typography:
   fonts:
-    - family: Inter
+    - family: Source Sans 3
       source: google
-  base: Inter
+    - family: Fraunces
+      source: google
+  base: Source Sans 3
   headings:
-    family: Inter
+    family: Fraunces
     weight: 700

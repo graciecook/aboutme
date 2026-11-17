@@ -1,11 +1,18 @@
 ---
-title: "Writing"
+title: "Blog"
 listing:
   contents: "*/index.qmd"
   feed: true
   sort: "date desc"
   type: default
-  categories: true
+  categories: false
 page-layout: full
-title-block-banner: true
+title-block-banner: false
+body-classes: blog-page
 ---
+
+<p class="blog-intro">Notes on what I'm learning and building.</p>
+
+<div class="blog-section-label">Recent posts</div>
+
+<p class="blog-empty">Posts will appear here when published.</p>

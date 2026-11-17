@@ -6,16 +6,16 @@ about:
   links:
     - icon: github
       text: GitHub
-      href: https://github.com/YOUR-USERNAME      # TODO
+      href: https://github.com/graciecook
     - icon: linkedin
       text: LinkedIn
-      href: https://www.linkedin.com/in/YOUR-PROFILE   # TODO
+      href: https://www.linkedin.com/in/grace-cook-87a10218a/?isSelfProfile=true
 ---
 
-<!-- TODO: write this yourself. A good About page answers four questions:
-1. What do you do and what are you studying?
-2. What kind of problems do you like?
-3. What have you built that you are proud of?
-4. How can someone reach you? -->
+<!-- Write this in your own words. You could include:
+1. What you're studying and why data engineering or analytics interests you.
+2. The problem your senior project is working on and your role in it.
+3. Something you've built or learned that you're proud of.
+4. How someone can reach you. -->
 
 Write about yourself here.
