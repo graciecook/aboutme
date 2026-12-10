@@ -1,8 +1,7 @@
 ---
 title: "About"
-# Headshot: save your photo in this folder (for example as headshot.jpg)
-# and change the next line to `image: headshot.jpg`. A square photo works best.
-image: headshot-placeholder.svg
+image: headshot.jpg
+image-alt: "Headshot of Grace Cook"
 about:
   template: jolla
   image-shape: round
