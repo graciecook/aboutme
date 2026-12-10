@@ -22,14 +22,63 @@ a { text-underline-offset: .18em; }
 .blog-section-label { padding-bottom: .75rem; border-bottom: 1px solid #bdc9be; color: #24594f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .blog-page .quarto-listing-default .quarto-post { padding: 2rem 0; border-bottom: 1px solid #d7d9ce; }
 .blog-page .quarto-listing-default .thumbnail { display: none; }
+/* No date or author in the list, so drop the empty metadata column and let titles use the full width. */
+.blog-page .quarto-listing-default .metadata { display: none; }
+.blog-page .quarto-listing-default .quarto-post .body { flex: 1 1 auto; max-width: none; padding-left: 0; }
 .blog-page .quarto-listing-default .listing-title { font-family: "Fraunces", Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; line-height: 1.2; }
-.blog-page .quarto-listing-default .listing-description { color: #52635b; font-size: 1.05rem; line-height: 1.55; }
+.blog-page .quarto-listing-default .listing-description { margin-top: .6rem; color: #52635b; font-size: 1.05rem; line-height: 1.55; }
 .blog-page .quarto-listing-default .listing-date { color: #64746a; font-size: .85rem; letter-spacing: .03em; }
 .blog-empty { margin: 2rem 0; color: #64746a; }
 .blog-page:has(.quarto-listing-default .quarto-post) .blog-empty { display: none; }
+/* The posts are a numbered series, so publish dates are hidden; they still set the order. */
+.blog-post-page .quarto-title-meta > div:has(.date) { display: none; }
 .blog-post-page #quarto-document-content { max-width: 760px; margin: 0 auto; padding-bottom: 6rem; }
 .blog-post-page #title-block-header { margin: 3rem 0 3.5rem; padding-bottom: 2rem; border-bottom: 1px solid #bdc9be; }
 .blog-post-page #title-block-header h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); letter-spacing: -.04em; line-height: 1.12; }
 .blog-post-page #title-block-header .description { color: #52635b; font-size: 1.2rem; }
 .blog-post-page #quarto-document-content > p { font-size: 1.12rem; line-height: 1.75; }
 @media (max-width: 640px) { .blog-page #quarto-document-content { padding-top: 3rem; } .blog-intro { margin-bottom: 3.5rem; } }
+
+/* Home page: the project's front door, styled like the blog page. */
+.home-page #quarto-content { max-width: 100%; }
+.home-page #quarto-document-content { width: min(100% - 2.5rem, 960px); margin: 0 auto; padding: 4.5rem 0 7rem; }
+.home-page #title-block-header { margin: 0 0 3.5rem; padding: 0; }
+.home-page #title-block-header h1 { margin: 0; color: #26332f; font-size: clamp(3.5rem, 8vw, 6.4rem); letter-spacing: -.055em; line-height: 1.05; }
+.home-page #title-block-header .subtitle { margin-top: .9rem; color: #52635b; font-family: "Source Sans 3", sans-serif; font-size: clamp(1.2rem, 2.5vw, 1.55rem); font-weight: 400; line-height: 1.4; }
+.home-project { padding: 2.5rem 0 0; border-top: 1px solid #bdc9be; }
+.home-kicker { margin: 0 0 .75rem; color: #24594f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.home-project-title { margin: 0 0 1rem; border: 0; color: #26332f; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.04em; line-height: 1.1; }
+.home-lede { max-width: 44rem; color: #3d4b45; font-size: 1.2rem; line-height: 1.65; }
+.home-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 3.5rem; }
+/* Pandoc wraps the links in a paragraph; let them be the flex items instead. */
+.home-actions > p { display: contents; }
+.home-button { display: inline-block; padding: .7rem 1.2rem; border: 1.5px solid #24594f; border-radius: 6px; color: #24594f; font-weight: 600; text-decoration: none; }
+.home-button:hover { background: #e4ebe4; color: #173f38; }
+.home-button-primary { background: #24594f; color: #fff; }
+.home-button-primary:hover { background: #173f38; color: #fff; }
+/* Set apart from the project with its own divider, like the one above the project. */
+.home-more { margin-top: 1rem; padding-top: 2rem; border-top: 1px solid #bdc9be; font-size: 1.15rem; font-weight: 600; }
+.home-more p { margin: 0; }
+@media (max-width: 760px) {
+  .home-page #quarto-document-content { padding-top: 3rem; }
+  .home-button { flex: 1 1 100%; text-align: center; }
+}
+
+/* About page: photo and links stay centered; paragraphs read left-aligned at a comfortable width. */
+.quarto-about-jolla .about-image { object-fit: cover; }
+.quarto-about-jolla main.content { max-width: 680px; margin-left: auto; margin-right: auto; }
+.quarto-about-jolla main.content > p, .quarto-about-jolla main.content > section { text-align: left; }
+.quarto-about-jolla main.content > p { font-size: 1.1rem; line-height: 1.7; }
+/* The senior project gets a highlighted card so it reads as the main project, separate from the freelance list. */
+.quarto-about-jolla main.content > div.about-feature { margin: 2.5rem 0 3rem; padding: 1.2rem 1.5rem .2rem; border: 1px solid #cfd8cf; border-left: 5px solid #24594f; border-radius: 8px; background: #fbfaf6; text-align: left; }
+.about-feature .about-feature-label { margin: 0 0 .35rem; color: #24594f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.about-feature h2 { margin: 0 0 .5rem; border-bottom: 0; font-size: 1.4rem; }
+.about-feature p { font-size: 1.05rem; line-height: 1.6; }
+/* Freelance entries are smaller than section headings so they read as a list. */
+.quarto-about-jolla main.content h3 { margin: 1.8rem 0 .2rem; font-size: 1.25rem; }
+.quarto-about-jolla main.content h3 + p em { color: #64746a; }
+
+/* Screenshots and the poster get a thin frame so they sit cleanly on the paper background. */
+.blog-post-page main figure img, .blog-page main figure img { border: 1px solid #d7d9ce; border-radius: 6px; }
+.blog-post-page main figure figcaption, .blog-page main figure figcaption { margin-top: .5rem; color: #52635b; font-size: .95rem; line-height: 1.5; }
+.blog-poster-label { margin: 4.5rem 0 1.5rem; scroll-margin-top: 5rem; }

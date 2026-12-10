@@ -1,64 +1,33 @@
 ---
-title: "Why This Project? Storms, Streams, and the Water Coming Out of My Tap"
+title: "Part 1: Why This Project? Storms, Streams, and the Water Coming Out of My Tap"
 description: "Why I chose to study how storms affect water quality over time."
 author: "Grace Cook"
 date: "2026-11-17"
 categories: []
 ---
 
-*Blog 1 of my data science senior project*
+*Part 1 of my data science senior project*
 
-## It started with my shower
+## It started with my tap water
 
-I've always cared about clean water. It's one of those things most of us take for granted until something goes wrong, and water quality has a direct, sometimes invisible impact on our health. For me, that stopped being an abstract idea a few years ago.
+I used to think tap water problems started with pollution. Then I lived in a small village in the Finger Lakes region of New York. One day my shower started to smell like a swimming pool. I didn't think much of it until eventually a letter from the village arrived: our tap water was way above the EPA limit for trihalomethanes. These chemical byproducts form when the chlorine used to disinfect water reacts with leftover natural material, and the EPA regulates them for health reasons.
 
-I was living in a small village in the Finger Lakes region of New York. One day I noticed that my shower smelled like a swimming pool. It was strange, but I didn't think much of it at first. Around that same time, I went through two miscarriages that no one could explain.
+The letter listed possible health effects, including miscarriage. I had been through two unexplained miscarriages around that time. I'll never know if they were connected, but that letter changed how I think about my tap water.
 
-Then one morning there was a knock on my door. It was a letter from the village informing residents that our water had exceeded the allowed level of trihalomethanes, a group of byproducts that form when chlorine used to disinfect water reacts with organic material. The letter listed the health concerns associated with elevated levels. One of them was miscarriage.
-
-I can't say for certain what caused my losses. But that letter changed the way I think about the water that comes out of my tap, and it's a big part of why I chose this project.
-
-## Weather was part of the story
-
-What I learned afterward was that the weather played a role. In the Finger Lakes, heavy rainfall, storms, and spring snowmelt wash nutrients and organic material into lakes and streams. That runoff can fuel algae blooms and increase the amount of biological material in the water. More organic material means water systems need more treatment, and more treatment creates more opportunities for disinfection byproducts like trihalomethanes to form.
-
-In other words, what happens in the sky can show up in your shower a few days or weeks later.
+What I learned afterward surprised me: the weather played a role. Heavy rain, storms and spring snowmelt wash organic material into lakes and streams, and more organic material means more for the chlorine to react with. What happens in the sky can show up in your shower days or weeks later.
 
 ## Looking for something new
 
-When I started brainstorming, I knew I wanted to work with water quality. But I also wanted to do something at least somewhat novel. Exploring water quality *by location* is already easy: a quick Google search will show you reports and maps for almost anywhere. I didn't want to rebuild something that already exists.
+Checking water quality *by location* is already easy; a quick search shows reports for almost anywhere. What felt less explored was how weather changes water quality *over time*: what happens to the water after a big storm, and how long until it's back to normal?
 
-What felt less explored, at least in a way the average person could see and understand, was the relationship between weather events and water quality *over time*. Not just "is the water good here?" but "what happens to the water after a big storm, and how long does it take to get back to normal?"
+As a data science student, I also wanted this project to build my data engineering skills in particular. That meant live data that keeps arriving, with all the real-world mess of late and corrected readings, several sources joined in a warehouse, and high-frequency data that's a challenge to visualize. Public USGS monitoring data, reported every 15 minutes, checked every box.
 
-## What I wanted from the data
-
-I also wanted this project to stretch me as a data engineer, not just as an analyst. So I set a few requirements for the data I'd use:
-
-- **It had to showcase data engineering skills.** I wanted to build real pipelines: extracting, validating, transforming, and loading data automatically, not just downloading a single CSV.
-- **It had to be updated regularly.** Live data means building something that keeps running, and it means dealing with real-world problems like late, missing, or corrected measurements.
-- **It had to be interesting and challenging to visualize.** Environmental time series are messy, high-frequency, and full of spikes, which makes them a fun design problem.
-- **It had to come from multiple sources.** I wanted to join different datasets together and design a data warehouse, with a proper relational structure, rather than analyzing one table in isolation.
-
-Public monitoring data from the USGS checks all of those boxes. Their stations report streamflow, rainfall, and water quality indicators like turbidity, dissolved oxygen, pH, temperature, and specific conductance, many of them every 15 minutes.
-
-## The question I want to answer
-
-The cherry on top of all the engineering is an interesting question:
+## The question
 
 > **How much do heavy rainfall and high streamflow affect water quality, and how quickly do water quality indicators recover after those events?**
 
-If I can measure how water quality responds to storms, and how long it takes to normalize, that could be a step toward flagging, or even predicting, the times when algae blooms are more likely and water systems may need to increase treatment. That's the kind of early warning I wish my village had had.
+If I can measure that, it's a step toward flagging the times when water systems may need to watch their source water more closely. That's the kind of early warning I wish my village had had.
 
-## Where I'm headed
+I chose Difficult Run, a stream in Northern Virginia with strong historical and live data, and built a pipeline, a data warehouse and a live dashboard around it. The rest of this series walks through each piece, in order.
 
-To answer that question, I narrowed my focus to a single watershed with strong historical and live data: Difficult Run in Northern Virginia, which has several USGS stream monitoring stations and nearby rain gauges. Over the course of this project I'll be:
-
-- Building a Python package that pulls, validates, and transforms USGS data
-- Designing a warehouse in BigQuery to store rainfall, streamflow, and water quality observations together
-- Scheduling and monitoring the pipeline with Airflow
-- Developing methods to identify storm and high-flow events and measure water quality recovery
-- Building an R Shiny dashboard to show current conditions, historical trends, and storm comparisons
-
-In the next post, I'll dig into the data itself: where it comes from, what it looks like, and the surprises I've already run into.
-
-Thanks for reading!
+**Next:** [Part 2: Choosing the Watershed and the Metrics](../choosing-watershed-metrics/index.qmd)

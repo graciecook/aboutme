@@ -1,18 +1,29 @@
 ---
-title: "Blog"
+title: "Storms, Streams, and Signals"
 listing:
+  id: series
   contents: "*/index.qmd"
   feed: true
-  sort: "date desc"
+  sort: ["date", "title"]
   type: default
+  fields: [title, description]
   categories: false
 page-layout: full
 title-block-banner: false
 body-classes: blog-page
+resources:
+  - Grace_Cook_poster.pdf
 ---
 
-<p class="blog-intro">Notes on what I'm learning and building.</p>
+<p class="blog-intro">My senior data science project at BYU–Idaho: how storms change water quality in Difficult Run, a stream in Northern Virginia. The posts are in order, so start with Part 1. To see the data, open the <a href="https://graciecook.github.io/ds_senior_project/">live dashboard</a>, or see <a href="#poster">my poster</a> below.</p>
 
-<div class="blog-section-label">Recent posts</div>
+<div class="blog-section-label">Read in order</div>
+
+::: {#series}
+:::
 
 <p class="blog-empty">Posts will appear here when published.</p>
+
+<div id="poster" class="blog-section-label blog-poster-label">The poster</div>
+
+![My poster for the senior project, December 2026. Tap it to see it larger, or [download the full-size PDF](Grace_Cook_poster.pdf) (48 × 36 inches).](poster.jpg){fig-alt="Senior project poster with four sections: motivation and question, key findings with a chart of one storm hour by hour, a hypothetical application for timing extra water testing with QR codes to the dashboard and blog, and the data pipeline behind the project."}

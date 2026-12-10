@@ -1,8 +1,31 @@
 ---
 title: "Grace Cook"
-subtitle: "Data Science student interested in data engineering and analytics"
+subtitle: "Data Science student at Brigham Young University–Idaho"
 page-layout: full
-title-block-banner: true
+title-block-banner: false
+body-classes: home-page
 ---
 
-I'm pursuing a B.S. in Data Science and am interested in data engineering and analytics. This portfolio will document my senior project and other work as it develops.
+<!-- TODO (Grace): reword anything here in your own voice. -->
+
+::: {.home-project}
+
+<p class="home-kicker">My senior project</p>
+
+<h2 class="home-project-title">Storms, Streams, and Signals</h2>
+
+<p class="home-lede">How do storms change water quality in Difficult Run, a stream in Northern Virginia, and how quickly does the water recover? I built an automated pipeline that collects readings from five USGS gauges every morning, a data warehouse that holds every reading since February 2023, and a public dashboard that shows what the stream is doing right now.</p>
+
+<div class="home-actions">
+<a class="home-button home-button-primary" href="posts/index.qmd">Read the project blog</a>
+<a class="home-button" href="https://graciecook.github.io/ds_senior_project/">Open the live dashboard</a>
+<a class="home-button" href="https://github.com/graciecook/ds_senior_project">See the code on GitHub</a>
+</div>
+
+:::
+
+::: {.home-more}
+
+[More about me →](about.qmd)
+
+:::

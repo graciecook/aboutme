@@ -1,0 +1,68 @@
+---
+title: "Part 3: Why a Pipeline and a Warehouse"
+description: "Why I built an automated pipeline and a data warehouse instead of just downloading one big data file."
+author: "Grace Cook"
+date: "2026-12-10"
+categories: []
+---
+
+*Part 3 of my data science senior project*
+
+<!-- TODO (Grace): rewrite this post in your own words. Every number here comes from the project's docs, the post-backfill audit, or the dashboard's Data health page. -->
+
+In [Part 2](../choosing-watershed-metrics/index.qmd), I chose Difficult Run and the measurements I'd study.
+
+## Why not just download one big data file?
+
+My question asks two things at once:
+
+1. **What's normal, and what do storms do?** That needs years of history.
+2. **What's happening right now, and is it unusual?** That needs fresh data every day.
+
+A downloaded file answers the first question once, then goes stale. To answer both, I needed a system that keeps collecting new readings, checks them, and stores them next to the history. That system is a **pipeline** feeding a **warehouse**.
+
+## What the pipeline does
+
+Every morning, a Python package I wrote pulls the newest readings for 22 feeds from the USGS API, saves the raw responses, checks every row, loads them into a Google BigQuery warehouse, and logs the run. The warehouse holds every reading since February 2023, which is what lets me say what "normal" looks like and compare a new storm with hundreds of past ones.
+
+Two problems shaped the design more than anything else.
+
+## 1. The data changes after it's published
+
+When USGS first publishes a reading, it's **provisional**. Usually months later, USGS staff review it, and it can be corrected before it's marked **approved**. So the same 15-minute reading can have more than one version.
+
+If I overwrite the old value, I lose the record of what the data said when I used it. If I ignore the update, my analysis keeps a value USGS has since corrected.
+
+So I **never overwrite anything.** The warehouse is *append-only*: every version of a reading is stored as a new row, and a view on top picks the latest one for the analysis and the dashboard. Appending was also my only option, because BigQuery's free Sandbox doesn't allow `UPDATE`, `DELETE` or `MERGE`.
+
+This also makes reloading safe. Each daily run reloads the previous three days plus today, to catch late or changed readings, and loading the same reading twice never creates a second current reading. So far, USGS has changed only one reading after I loaded it. Most reviews happen months later, and the design catches the changes when they do.
+
+## 2. Loading 3.8 years of history, then checking it
+
+I started the record in **February 2023**, the first full month with both rain gauges reporting, and loaded everything through November 2026. Loading it all at once wasn't realistic, so I wrote a **backfill** command that runs the normal pipeline one month at a time (46 windows, in order) and **stops at the first failure**.
+
+It did fail, and that was useful. Four windows hit USGS's **rate limit** (HTTP 429, "too many requests"). Because every run is logged with its reason, I could see which months failed and why, and rerun just those. Every window eventually succeeded.
+
+### The audit: did I actually get everything?
+
+A successful run only means the pipeline loaded what USGS returned, not that the data is complete. So after the backfill, I wrote an **audit** that asks, for each feed and month: how many readings should there be, and how many are there?
+
+The warehouse had **3,593,393 readings** out of about **3,706,752 expected**: **96.9% coverage**, with data from every feed in every month. The worst months were real sensor outages, not pipeline problems: dissolved oxygen at Fox Lake was only 12.5% complete in December 2025.
+
+The lesson: **a gap in the data is a finding, not something to quietly fill in.** In the storm analysis, if a sensor drops out before the water is back to normal, that storm counts as "not yet recovered" for as long as it was followed, never as recovered just because the data stopped.
+
+The dashboard keeps running a smaller version of this check every day:
+
+![Share of each day's readings that arrived for all 22 feeds over 30 days, from the Data health page of my dashboard. Lighter squares are days with some readings missing.](data-health-feeds.jpg){fig-alt="Heatmap with one row per feed and one column per day, almost entirely dark green, with a few lighter squares where some readings were missing."}
+
+## What I learned
+
+<!-- TODO (Grace): replace these with your own takeaways. -->
+
+- **Design for the data you'll get, not the data you wish you had.** Late readings, revisions, rate limits and dead sensors are all normal.
+- **Log everything, especially failures.**
+- **Successful isn't the same as complete.**
+
+Next: how I decided what counts as a storm, what's normal, and when the water has recovered.
+
+**Next:** [Part 4: What Counts as a Storm?](../what-counts-as-a-storm/index.qmd)

@@ -1,0 +1,45 @@
+---
+title: "Part 4: What Counts as a Storm?"
+description: "How I defined storm events, what 'normal' means, and how I measured whether the water had recovered."
+author: "Grace Cook"
+date: "2026-12-10"
+categories: []
+---
+
+*Part 4 of my data science senior project*
+
+<!-- TODO (Grace): rewrite this post in your own words. The rules and numbers come from the storm analysis notes in the project repo (docs/blog_material.md). -->
+
+Before analyzing storms, I had to define three things that sound simple but aren't: what's a storm, what's normal, and what's recovered.
+
+## What counts as a storm?
+
+"It rained" isn't a good definition. Some storms miss both rain gauges, and melting snow and ice can raise the stream with no rain at all. So I defined storms by what the **stream** does, using each gauge's 15-minute streamflow:
+
+1. **Rise:** flow reaches at least **1.5 times** its median over the previous 24 hours.
+2. **Size:** the peak is higher than **90%** of that gauge's readings for the same calendar month, which filters out small wiggles and adjusts for season.
+3. **End:** flow falls back to within **20%** of its pre-storm level, the next event begins, or **72 hours** pass after the last peak.
+4. **Separate or merge:** a second peak starts a new event only if flow first gave back at least **half** of the rise. Peaks less than **6 hours** apart are always one event.
+5. **Same storm:** events at different gauges whose peaks fall within **12 hours** of each other are one storm.
+
+A storm is found from the stream, not the rain. Once the stream shows one, I look back at how much rain fell and attach that number to it. That's how the dashboard can group storms by rain amount.
+
+![One storm replayed on my dashboard: May 13, 2025, with 2.40 inches of rain. Blue is Fox Lake, orange is South Fork and green is Great Falls. The bars show each gauge's event window from start to end, the dots and dashed lines mark each gauge's flow peak, and the charts below show turbidity rising while salts and nitrate are diluted.](storm-replay-may-2025.jpg){fig-alt="Storm replay chart for May 13, 2025: rain bars at the top, an event window bar for each of the three gauges, then streamflow, turbidity, specific conductance and nitrate over five days, with dashed lines at the flow peaks."}
+
+My first merge rule was simpler: *peaks less than 24 hours apart are one event.* In May 2026, it chained a week of separate storms into a single **six-day event**. That's why rule 4 now asks whether the stream actually came down between peaks.
+
+From February 2023 to November 2026, the rules found **605 storm events** across the three gauges, grouped into **278 storms**: roughly one a week at each gauge. **92%** had recorded rain. Stricter thresholds (a 2× rise, or a 95th percentile size bar) removed 6 to 26% of events but pointed to the same water quality results.
+
+## What counts as normal?
+
+**Normal** is the middle 80% of daily averages for that gauge and measurement, using days within 15 days of the same date in 2023 to 2026. Anything outside that band is flagged as unusually high or low. With 3.8 years of data, that's enough for seasonal patterns, but not long-term trends.
+
+## What counts as recovered?
+
+My main question depends on this one. **Recovered** means back within **20%** of the **pre-storm level** (the median of the 24 hours before the event) for at least an hour. Each measurement also has a small **noise floor**, so tiny pre-storm values don't make "within 20%" impossibly narrow.
+
+Some storms got cut off by the next storm or a sensor outage before the water recovered. I counted them in a way that doesn't make recovery look faster than it really is.
+
+These definitions turn every storm into a row in a table, which is what the dashboard's Storm outlook page is built on.
+
+**Next:** [Part 5: The Dashboard](../the-dashboard/index.qmd)

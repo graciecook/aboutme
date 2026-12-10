@@ -1,0 +1,79 @@
+---
+title: "Part 6: Findings and What's Next"
+description: "How fast Difficult Run recovers after a storm, how it could work as an early warning, and the limits of what I found."
+author: "Grace Cook"
+date: "2026-12-10"
+categories: []
+---
+
+*Part 6 of my data science senior project*
+
+<!-- TODO (Grace): rewrite this post in your own words. Numbers come from the storm analysis notes in the project repo (docs/blog_material.md), covering February 2023 to November 2026. -->
+
+Here's what 3.8 years of data from Difficult Run showed.
+
+## What storms do to the water
+
+| Measurement | What happens in a storm | How often |
+|---|---|---|
+| **Turbidity** | Rises, typically to **14 to 27 times** its pre-storm level | **96%** of events |
+| **Specific conductance** | Falls, typically by **25 to 38%**, as rainwater dilutes the stream | **75%** of events |
+| **Nitrate** | Falls, typically by **30 to 34%** | **72%** of events |
+
+Each gauge sees about **one storm a week**, most in summer, and storms reach Great Falls about **3.5 hours** after Fox Lake upstream. Bigger flow surges bring bigger changes. Conductance and nitrate drop because rain carries less dissolved salt and nitrate than the groundwater that feeds the stream between storms.
+
+## How fast does the water recover?
+
+This was my main question:
+
+| Measurement | Half of events back to normal within |
+|---|---|
+| Streamflow | 24 to 42 hours |
+| Turbidity | 23 to 33 hours |
+| Specific conductance | 19 to 34 hours |
+| Nitrate | 27 to 29 hours |
+
+(The ranges span the three gauges.)
+
+**In a typical storm, Difficult Run is back to normal in about one to two days.** Turbidity lags behind flow, winter recoveries take longer (about one to four days), and big storms take much longer: about 3.9 days after the November 21, 2023 storm, and about 5 days after the highest-flow storm, on December 17, 2023.
+
+![Bigger storms, bigger and longer effects at Great Falls, from the Storm outlook page of my dashboard. "Back to normal" is the typical time for turbidity.](bigger-storms-table.jpg){fig-alt="Table with one row per rain amount, from under half an inch to over 2 inches, showing storms a year, how much flow and turbidity rise, how much salts change, and how long until back to normal: 22 hours for the smallest storms up to 2.4 days for the largest."}
+
+## A side finding: road salt
+
+Conductance usually drops in storms, but it **rose** in **36%** of winter storms, compared with **18%** in summer. In the January 9, 2024 storm, it nearly doubled at Great Falls as salt washed off the roads, and salt pulses peaked at about **5,300 µS/cm** in February 2025. I didn't set out to study road salt, but it's one of the clearest signals in the data.
+
+## The early-warning idea
+
+These sensors can't measure trihalomethanes, but they can show when conditions that make water harder to treat are building. That's when a utility might sample more. Replaying the dashboard's runoff check over the whole record:
+
+- It would have come up about **37 times a year**.
+- **95%** of the time, it started before the flow peaked at Great Falls, a median of **3.5 hours** earlier.
+- Above-normal turbidity upstream came first **70%** of the time, but only **53%** of upstream alerts were followed by a runoff check at Great Falls within 12 hours.
+
+The upstream gauges warn about the flood, but not always about the mud, so an early warning system would need to watch both.
+
+## Limits
+
+- **3.8 years is short:** enough for seasonal patterns, not long-term trends.
+- **The checks were tested on the same data that defined "normal,"** so they show how often alerts would fire, not how well they'd predict.
+- **Sensors fail in big storms**, right when the data matters most.
+- **It's a hypothetical.** Difficult Run isn't a drinking water intake, and the pipeline runs once a day, not in real time.
+
+## What's next
+
+<!-- TODO (Grace): pick the next steps you actually want to list. These are options the project notes point to, not plans you've committed to. -->
+
+- **Add snowfall data** to separate snowmelt events from rain events.
+- **Add organic carbon measurements** where they exist, to test how well turbidity stands in for organic material.
+- **Move Airflow to an always-on server**, so the dashboard updates even when my laptop is closed.
+
+## Thanks for reading
+
+When I started, I wanted to understand what happens to water before it reaches the tap. A small suburban stream changes within hours of a storm, settles down in a day or two, and gives a few hours of warning, if someone's watching.
+
+<!-- TODO (Grace): add your own closing thought. -->
+
+You can see it happening right now on the **[live dashboard](https://graciecook.github.io/ds_senior_project/)**.
+
+*This is the last post in the series. [Start from Part 1](../project-start/index.qmd).*

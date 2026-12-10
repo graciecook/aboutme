@@ -1,0 +1,52 @@
+---
+title: "Part 5: The Dashboard"
+description: "A walk through the live dashboard, and how Airflow keeps it current every morning."
+author: "Grace Cook"
+date: "2026-12-10"
+categories: []
+---
+
+*Part 5 of my data science senior project*
+
+<!-- TODO (Grace): rewrite this post in your own words. Page descriptions match the live dashboard as of December 2026. -->
+
+All of this ends up in a public dashboard that updates every morning. It's built with Observable Framework and hosted for free on GitHub Pages. **[Open the live dashboard →](https://graciecook.github.io/ds_senior_project/)**
+
+## Who it's for
+
+I imagined a user: a **source-water protection coordinator** at a hypothetical utility that draws its drinking water from Difficult Run at Great Falls. Their job is to notice unusual conditions early, decide when extra sampling is warranted, and know when things are back to normal. The dashboard can't declare water safe or unsafe or replace lab testing.
+
+## The pages
+
+### Now
+
+Is anything unusual right now? Every reading at all three gauges is compared with the normal range for that time of year, and anything outside it is flagged. If Great Falls leaves its normal range, the page suggests what a utility might test for.
+
+![The Now page on a morning just after a small storm.](dashboard-now.jpg){fig-alt="Now page showing a Recovering status, a box saying no extra checks are suggested, and cards for the three gauges with flow, turbidity and a three-day flow chart."}
+
+### Storm outlook
+
+If rain is coming, what should I expect? Pick the rain amount, gauge and season to see what happened in past storms like that, then replay any one of them.
+
+![The Storm outlook page: what a typical storm of ½ to 1 inch does at Great Falls, and how long each measurement takes to recover.](dashboard-storm-outlook.jpg){fig-alt="Storm outlook page showing rain, gauge and season choices, a summary of a typical storm at Great Falls, and four charts of streamflow, turbidity, conductance and nitrate before and after the flow peak."}
+
+### Data health
+
+Can I trust this? It shows every pipeline run (103 of 108 succeeded, and every failure was reloaded), how complete each feed's readings are, and how many readings are still provisional.
+
+![The top of the Data health page: the last load, how many runs succeeded, how complete the readings are, and every run by day.](dashboard-data-health.jpg){fig-alt="Data health page with four summary numbers and a bar chart of pipeline runs per day, with failed runs in red."}
+
+The other pages show normal ranges for any date, a map of the gauges, and a guide to the suggested checks.
+
+## How it stays current
+
+Every morning at 7 AM Eastern, **Apache Airflow** runs four steps, each only if the one before it succeeded:
+
+1. **Load** the previous three days plus today, so late and revised readings get caught.
+2. **Verify** that all 22 feeds reported, or stop.
+3. **Export** the latest readings and the pipeline's health records for the dashboard.
+4. **Publish** those files to GitHub, which rebuilds the dashboard within a few minutes.
+
+Airflow runs in Docker on my laptop, so it only runs when my computer is on. A real deployment would use an always-on server. The dashboard always shows when its data was last refreshed, so a missed morning is visible.
+
+**Next:** [Part 6: Findings and What's Next](../findings-and-whats-next/index.qmd)

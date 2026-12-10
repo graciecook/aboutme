@@ -1,3 +1,4 @@
 freeze: true
 title-block-banner: false
 body-classes: blog-post-page
+lightbox: true

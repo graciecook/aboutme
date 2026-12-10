@@ -1,123 +1,71 @@
 ---
-title: "Blog 2: Choosing the Watershed and the Metrics"
+title: "Part 2: Choosing the Watershed and the Metrics"
 description: "How I chose Difficult Run and the measures I'll use to study storm responses."
 author: "Grace Cook"
 date: "2026-11-18"
 categories: []
 ---
 
-*Blog 2 of my data science senior project*
+*Part 2 of my data science senior project*
 
-In my [first post](../project-start/index.qmd), I shared why I care about water quality: a village water system in the Finger Lakes, a shower that smelled like a swimming pool, and a letter about trihalomethanes that changed how I think about the water coming out of my tap. I also shared the question driving this project: how much do heavy rainfall and high streamflow affect water quality, and how quickly does the water recover?
-
-This post covers the next step: where to look. I'll walk through how I chose a watershed, the places I considered and set aside, what I'm actually measuring, and the specific questions I'll be exploring.
+In [Part 1](../project-start/index.qmd), I shared the question driving this project: how much do heavy rainfall and high streamflow affect water quality, and how quickly does the water recover? This post covers where I chose to look, and what I measured.
 
 ## What I was looking for
 
-I searched the USGS monitoring network for a watershed that could support both a deep historical analysis and a live pipeline. That meant a short list of must-haves:
+I searched the USGS monitoring network for a watershed that could support both years of history and a live pipeline. My must-haves:
 
-- **The full set of water quality sensors.** Streamflow, temperature, specific conductance, dissolved oxygen, pH, and turbidity, all active at the same station.
-- **High-frequency, live data.** Readings every 15 minutes that are still being published today, so the pipeline has something new to pull every day.
-- **A long overlapping record.** Many years where all of those sensors were running at once, so I'd have enough storms to compare.
-- **Rainfall nearby.** A rain gauge close enough that the rain it records is the rain the stream actually feels.
-- **More than one station on the same stream network.** Upstream and downstream stations let me watch a storm move through the watershed.
-- **A stream that responds to rain naturally.** Dams, canals, reservoirs, and snowmelt all blur the link between a storm and what happens in the water.
+- **The full set of water quality sensors** at each station: streamflow, temperature, specific conductance, dissolved oxygen, pH and turbidity.
+- **Live readings every 15 minutes**, with many years where all the sensors overlap.
+- **A rain gauge nearby** and **more than one monitoring station within the same watershed**, so I could follow a storm downstream.
+- **A stream that responds to rain naturally**, without dams, canals, reservoirs or snowmelt blurring the link.
 
-I organized every candidate in a spreadsheet and scored them against these criteria. Very few checked every box.
+## A few I set aside
 
-## The ones I considered and set aside
+I compared candidates in several states. My first instinct was to study home, in western New York near the Finger Lakes. Here are a few that didn't make the cut:
 
-My first instinct was to study home. I wanted a watershed in western New York, close to the Finger Lakes where my story started. The data didn't cooperate, and that turned out to be a lesson in itself: the place that matters most to you isn't always the place with the data to answer your question.
+| Candidate | Why I set it aside |
+|---|---|
+| Western New York creeks (Oak Orchard, Sandy, Eighteenmile, Johnson) | No pH sensors, and flow altered by the Erie Canal, dams and reservoirs |
+| Genesee River at Rochester | About 16 years of data, but a dam upstream controls its flow, and its 2,474 sq mi basin is too big to tie one storm to one response |
+| Colorado headwater streams | Full sensors, but snowmelt drives them, not rain |
 
-| Candidate | Where | Why I set it aside |
-|---|---|---|
-| Oak Orchard, Sandy, Eighteenmile, and Johnson Creeks | Western New York | No pH sensor at any of them, only about 6 years of overlapping data, and flow altered by the Erie Canal, dams, and hydroelectric reservoirs |
-| Genesee River at Rochester | Western New York | Great data depth (about 16 years), but a 2,474 sq mi regulated basin makes it hard to tie a storm to a response |
-| Colorado headwater streams | Colorado Rockies | Full sensor suites, but snowmelt drives these rivers, not rainfall |
-| Potomac and Monocacy Rivers | Maryland and Virginia | Basins of roughly 1,000 to 11,500 sq mi are too large to match to local rainfall |
-| Long Branch, Accotink Creek | Northern Virginia | Strong sites, but the paired stations only overlap for 2 to 4 years |
-| Dead Run, Flatlick Branch | Northern Virginia | Long records, but no second station on the same stream |
-| Anacostia River and Paint Branch | Maryland and DC | Excellent records, but no matching local rain gauge, and very high turbidity can exceed the sensor's calibrated range |
-| Raccoon Creek | Ohio | Good rainfall-focused site with on-site rain data, but only about 3 years of full overlap |
-
-The pattern was clear. Some places had a long history but too much engineering in the way. Others had a clean natural response but too little history. I needed both.
+Each one had a deal-breaker: missing sensors, dams in the way, or snowmelt instead of rain.
 
 ## Why Difficult Run won
 
-Difficult Run is a stream in Fairfax County, Virginia, that winds through the suburbs west of Washington, DC, and empties into the Potomac River just below Great Falls. It isn't famous, but for this project it's close to ideal. It has three USGS stations on one connected stream network, all with the full sensor suite, reporting every 15 minutes, with more than a decade of overlapping data.
+Difficult Run winds through the suburbs west of Washington, DC, and empties into the Potomac River just below Great Falls. It has three USGS stations on one connected stream network, all with the full sensor suite, reporting every 15 minutes, with more than a decade of overlapping data.
 
-| Station | Role in the network | Drainage area | Full sensor overlap since |
-|---|---|---|---|
-| Difficult Run above Fox Lake near Fairfax | Upstream, small urban headwater | 5.49 sq mi | 2009 |
-| South Fork Little Difficult Run near Vienna | Small tributary | 2.71 sq mi | 2011 |
-| Difficult Run near Great Falls | Downstream outlet of the whole network | 57.8 sq mi | 2012 |
+![The Difficult Run watershed, with its three stream gauges and two rain gauges. From the Gauges page of my dashboard.](watershed-map.jpg){fig-alt="Map of the Difficult Run watershed showing the Fox Lake and South Fork gauges upstream, the Great Falls gauge where the stream meets the Potomac, and the Glade and Churchill Road rain gauges."}
 
-That setup gives me a few things no other candidate did:
+Two small upstream gauges, Fox Lake (5.49 sq mi) and South Fork (2.71 sq mi), drain into Great Falls (57.8 sq mi), the outlet of the whole network. That gives me upstream and downstream views of the same storm, two USGS rain gauges in and next to the watershed, and a stream with no large dams or reservoirs. As a bonus, South Fork and Great Falls also measure nitrate. It isn't the Finger Lakes, but the processes are the same: storms wash material off the land, streams carry it downstream, and the water shifts and then recovers.
 
-- **Upstream and downstream views of the same storm.** The small headwater sites should react within hours. The outlet should react later and more gradually. Comparing them shows how a storm travels through a watershed.
-- **Local rainfall.** Two USGS rain gauges sit inside the watershed, at Glade Recreation Area in Reston and Churchill Road Park in McLean. Their records start in 2021 and 2023.
-- **A rain-driven, unregulated stream.** No large dams, canals, or reservoirs control the flow, though a few small lakes sit in the watershed.
-- **A bonus measurement.** The South Fork station also measures nitrate, starting in 2016, which gives me a window into nutrients.
+## What I'm measuring
 
-The trade-off is that this isn't the Finger Lakes. But the processes are the same: storms wash material off the land, streams carry it downstream, and water quality shifts and then recovers. What I learn here can apply anywhere.
+None of these sensors measures organic material directly, but together they show when a storm hits, what it washes in, and how the water recovers.
 
-## The metrics I'm exploring
-
-None of these sensors measures organic material or trihalomethanes directly. Together, though, they tell a detailed story about when a storm hits, what it washes into the stream, and how the water recovers. I think of them in three groups.
-
-### The drivers: what's coming into the stream
-
-| Metric | What it measures | Why it matters here |
+| Measurement | What it measures | Why it matters here |
 |---|---|---|
-| Rainfall | Inches of rain at each gauge | The trigger for most events, and how I tell a rain-driven event from snowmelt or other causes |
-| Streamflow (discharge) | Volume of water passing the station, in cubic feet per second | My main measure of a high-flow event, and how big it was |
-| Gage height | Water level at the station, in feet | A supporting measure of high flow that's easy to picture |
+| Rainfall | Rain at each gauge | The trigger for most events |
+| Streamflow | Water passing the station | My main measure of a storm and its size |
+| Turbidity | Cloudiness from particles | My closest proxy for material washed in, including organic matter |
+| Specific conductance | Dissolved salts | Drops as rain dilutes the stream, and spikes in winter from road salt |
+| Dissolved oxygen | Oxygen for aquatic life | Dips when microbes break down organic material |
+| pH | Acidity | Shifts with algae growth and decomposition |
+| Nitrate | A nutrient | Fuels algae growth (South Fork and Great Falls only) |
+| Water temperature | Temperature in °C | Warm water speeds up algae growth and decomposition |
 
-### The responses: how the water changes
+The link back to my story runs through organic material. Storms deliver it, and chlorine reacting with it is what forms trihalomethanes. These sensors can't measure that chemistry, but they can show when the conditions for it are building.
 
-| Metric | What it measures | Why it matters here |
-|---|---|---|
-| Turbidity | Cloudiness from suspended particles | My closest proxy for material washed in by a storm, including particulate organic matter |
-| Specific conductance | Dissolved salts and minerals | Usually drops during storms as rainwater dilutes the stream, and spikes in winter from road salt |
-| Dissolved oxygen | Oxygen available to aquatic life | Dips when microbes break down organic material, and swings daily when algae are active |
-| pH | Acidity of the water | Rises during the day when algae photosynthesize, falls with decomposition |
-| Nitrate | A nutrient from fertilizer, wastewater, and soil | Fuels algae growth, and can be flushed in or diluted by storms (South Fork only) |
+## What these sensors can't tell me
 
-### The context: what shapes the response
+- **Organic material, directly.** Treatment plants measure organic carbon (DOC and TOC) and UV absorbance (UV254). These gauges don't.
+- **Bacteria and most chemicals.** Those need lab samples.
+- **Drinking water directly.** Difficult Run flows into the Potomac, a regional water source, but it isn't an intake, so any drinking water discussion here is hypothetical.
 
-| Metric | What it measures | Why it matters here |
-|---|---|---|
-| Water temperature | Temperature in °C | Warm water speeds up algae growth and decomposition and holds less oxygen, so the same storm can play out very differently in July and March |
+## The plan
 
-The link back to my own story runs through organic material. Storms deliver it, algae grow on the nutrients that come with it, and treatment plants have to work harder to remove it. Chlorine reacting with organic material is what forms trihalomethanes. These sensors can't measure that chemistry, but they can show when the conditions for it are building.
+My question sharpened to: *how do rainfall and high streamflow events change water quality in Difficult Run, and how quickly do conditions recover?* I answered it in three steps: learn what's normal and what storms do, watch what's happening now with live data, and imagine what it could mean for drinking water.
 
-## The questions I'll explore
+Next up is the engineering: why I built a pipeline and a data warehouse instead of just downloading one big data file.
 
-My main question has sharpened a little since my first post:
-
-> How do rainfall, high streamflow, and possible snowmelt events change water quality conditions in the Difficult Run watershed, and how quickly do those conditions recover?
-
-I'm tackling it in three layers, each building on the one before.
-
-### 1. Historical understanding: what's normal, and what happens during storms?
-
-Before I can say a storm changed anything, I need to know what "normal" looks like. For each station and metric, I'll look at seasonal patterns, normal ranges and percentiles, typical variability, and differences between upstream and downstream stations. I'll also check a few expected relationships: Does turbidity rise with flow? Does conductance drop during runoff? Does nitrate respond consistently to high flow? Are dissolved oxygen and temperature responses seasonal?
-
-Then I'll build a catalog of storm and high-flow events, one row per event, with its timing, rainfall total, peak flow, and peak or minimum water quality values. An event is flagged when flow departs from normal and from the conditions just before it, and rainfall helps tell me what caused it. With that catalog, I can ask:
-
-- How often do events happen?
-- Do larger events produce larger water quality changes?
-- Which metrics respond first?
-- Do the effects differ across stations?
-- How long does each metric take to recover?
-- Do winter events behave differently than rain events?
-
-### 2. Live watershed monitoring: what's happening now, and is it typical?
-
-This is where the live pipeline comes in. Using the historical baseline, the dashboard will show current conditions, whether an event is happening right now, and how the water is responding and recovering.
-
-### 3. Source water relevance: what could this mean for drinking water?
-
-Finally, I'll explore which of these metrics could serve as early screening indicators or alerts for source water, and what responses they might prompt. This part is hypothetical. I'm not studying a specific drinking water intake. But it's the question that connects this project back to that letter on my door.
-
-In my next post, I'll get into the engineering: why I built a pipeline and a data warehouse for this project instead of just downloading a spreadsheet.
+**Next:** [Part 3: Why a Pipeline and a Warehouse](../pipeline-and-warehouse/index.qmd)

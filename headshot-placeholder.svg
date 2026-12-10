@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Headshot coming soon">
+  <rect width="400" height="400" fill="#dfe6df"/>
+  <circle cx="200" cy="158" r="70" fill="#9fb5aa"/>
+  <path d="M70 400c0-78 58-128 130-128s130 50 130 128z" fill="#9fb5aa"/>
+</svg>

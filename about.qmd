@@ -1,21 +1,58 @@
 ---
 title: "About"
-image: profile.jpg
+# Headshot: save your photo in this folder (for example as headshot.jpg)
+# and change the next line to `image: headshot.jpg`. A square photo works best.
+image: headshot-placeholder.svg
 about:
   template: jolla
+  image-shape: round
   links:
     - icon: github
       text: GitHub
       href: https://github.com/graciecook
     - icon: linkedin
       text: LinkedIn
-      href: https://www.linkedin.com/in/grace-cook-87a10218a/?isSelfProfile=true
+      href: https://www.linkedin.com/in/grace-cook-87a10218a/
 ---
 
-<!-- Write this in your own words. You could include:
-1. What you're studying and why data engineering or analytics interests you.
-2. The problem your senior project is working on and your role in it.
-3. Something you've built or learned that you're proud of.
-4. How someone can reach you. -->
+<!-- TODO (Grace): rewrite this page in your own words. Everything here comes from your project proposal, blog posts and notes about your freelance work; nothing is made up. -->
 
-Write about yourself here.
+Hi, I'm Grace. I'm wrapping up a B.S. in Data Science at BYU–Idaho, and I'm most interested in data engineering: building the pipelines and warehouses that turn raw data into something people can trust and use. I also love the other end of the pipeline: digging into the data and turning it into clear, polished dashboards and visualizations.
+
+Through freelance work, I've built data pipelines and dashboards for real clients. I want to keep solving real problems with data, whatever the industry. Health and the environment matter to me personally, and my senior project let me work on both.
+
+::: {.about-feature}
+
+<p class="about-feature-label">Senior project</p>
+
+## Storms, Streams, and Signals
+
+How do storms change water quality in Difficult Run, a stream in Northern Virginia, and how quickly does the water recover? The question grew out of a letter about my own tap water. [Read the project blog →](posts/index.qmd)
+
+:::
+
+## Freelance work
+
+While finishing my degree, I started taking freelance clients on Upwork to help pay for school and to get real experience solving problems for real businesses. That work is where I found out how much I enjoy data engineering. Here are two projects I'm especially proud of.
+
+### Sales pipeline analytics for a luxury resort
+
+*May 2025 to present*
+
+The resort had no analytics on its sales pipeline. I built an automated BigQuery warehouse combining their CRM, GA4, form and marketing data, plus a dashboard on top of it. I still meet with the client every two weeks, and the dashboard keeps growing as their needs do.
+
+**Tools:** BigQuery, SQL, GA4
+
+### Rescuing a broken Jira metrics dashboard
+
+*October 2025*
+
+After the client lost access to a previous contractor's code, their BigQuery and Looker dashboard was mostly broken. I reverse-engineered the SQL to restore its metrics (cycle time, throughput, work in progress and capacity forecasts), then automated the data pull from Jira's API with Python and a scheduled Google Cloud job.
+
+**Tools:** BigQuery, SQL, Looker, Python, Google Cloud
+
+## Get in touch
+
+You can find me on [LinkedIn](https://www.linkedin.com/in/grace-cook-87a10218a/) and [GitHub](https://github.com/graciecook).
+
+<!-- TODO (Grace): add your email or anything else you want people to know (what kind of role you're looking for, when you graduate). -->

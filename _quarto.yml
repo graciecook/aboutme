@@ -10,15 +10,14 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - projects/index.qmd
       - href: posts/index.qmd
-        text: Blog
+        text: Project Blog
     right:
       - about.qmd
       - icon: github
         href: https://github.com/graciecook
       - icon: linkedin
-        href: https://www.linkedin.com/in/grace-cook-87a10218a/?isSelfProfile=true
+        href: https://www.linkedin.com/in/grace-cook-87a10218a/
 
 format:
   html:
